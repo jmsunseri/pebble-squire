@@ -14,3 +14,7 @@ This release makes it easier to get back into a conversation and follow it on a 
 
 - What's New is now in the Down menu.
 - Touch controls!
+
+## Telegram
+
+- Sign-in now accepts any code length up to 10 digits, so Telegram's new 6-digit login codes work.
