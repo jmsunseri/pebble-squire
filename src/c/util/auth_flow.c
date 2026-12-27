@@ -28,6 +28,10 @@
 // concrete error before the watch gives up.
 #define AUTH_RESPONSE_TIMEOUT_MS 45000
 
+// Telegram has used 5-digit and 6-digit login codes. Accept any length up to
+// this cap so the watch doesn't have to know the current code length.
+#define AUTH_CODE_MAX_LENGTH 10
+
 static AuthFlowCompleteCallback s_complete_callback = NULL;
 static bool s_waiting_for_code = false;
 static char s_agent_username[64];
@@ -178,7 +182,7 @@ void auth_flow_handle_message(uint32_t key, const char* value) {
     if (s_waiting_for_code) {
       // Clear this so a duplicate CODE_SENT doesn't stack another code window.
       s_waiting_for_code = false;
-      auth_entry_window_push_with_prefix("Enter Code", 5, false, prv_code_entered, prv_cancel);
+      auth_entry_window_push_with_prefix("Enter Code", AUTH_CODE_MAX_LENGTH, false, prv_code_entered, prv_cancel);
     }
   } else if (key == MESSAGE_KEY_TELEGRAM_CONNECTED) {
     prv_cancel_response_timer();
